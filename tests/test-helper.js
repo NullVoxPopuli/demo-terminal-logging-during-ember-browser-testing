@@ -13,3 +13,16 @@ export function start() {
 
   qunitStart();
 }
+
+QUnit.testDone(function (info) {
+  let status = info.failed === 0 ? '✅' : '❌';
+  let statusText = info.failed === 0 ? 'passed' : 'failed';
+  console.group();
+  console.log(`${status} ${info.module} > ${info.name}: ${statusText}`);
+  console.log(`   Assertions:`);
+  for (let assertion of info.assertions) {
+    console.log(`     ${assertion.result}: ${assertion.message}`);
+  }
+  console.log('');
+  console.groupEnd();
+});
